@@ -1,0 +1,38 @@
+{
+  "generated_at_cst": "2026-12-18 16:12 CST",
+  "source": "mempool.space public API (live series); Luxor methodology reference only",
+  "hashrate_7d_ehs": 957,
+  "hashrate_30d_ehs": 986,
+  "hashrate_trend_pct": -2.91,
+  "difficulty_progress_pct": 43.0,
+  "difficulty_change_est_pct": -0.19,
+  "previous_retarget_pct": -7.18,
+  "btc_hashprice_per_ph_day": 0.00048,
+  "usd_hashprice_ref": 21,
+  "fee_share_pct": 0.98,
+  "luxor_snapshot": {
+    "difficulty_epoch_progress_pct": 20,
+    "difficulty_est_next_pct": 10.8,
+    "difficulty_last_change_pct": -7.2,
+    "fees_7d_avg_btc_per_block": 0.0243,
+    "forward_curve_6m_avg_btc": 0.00048,
+    "forward_curve_6m_avg_usd": 22.42,
+    "hashprice_30d_avg_usd": 25.45,
+    "hashprice_7d_avg_usd": 21.4,
+    "hashrate_30d_sma_ehs": 1012,
+    "hashrate_7d_sma_ehs": 991,
+    "network_difficulty_t": 134.68,
+    "note": "Luxor data layer: values transcribed from the public Luxor roundup above. Live series in mining_context.py are mempool.space-derived and labeled as such; the self-calculated hashprice is not the Luxor index. Luxor API access requires Hashrate Index Premium (Silver $52.50/mo per docs.luxor.tech, verify at checkout).",
+    "recorded_at_cst": "2026-12-18 00:16 CST (values as of 2026-12-14 18:00 UTC per source)",
+    "source_name": "Luxor Hashrate Index Weekly Roundup, December 14, 2026 (public page, no account)",
+    "source_url": "https://hashrateindex.com/blog/hashrate-index-roundup-december-14-2026/",
+    "spot_hashprice_btc_ph_day": 0.00046904,
+    "spot_hashprice_usd_ph_day": 21.82
+  },
+  "verdict_points": [
+    "Hashrate trend falling: 7d SMA 957 EH/s vs 30d 986 EH/s (-2.9%). Miner commitment not confirming price strength.",
+    "Difficulty: epoch 43% complete, estimated adjustment -0.19% (early-epoch, low weight); previous retarget -7.18%.",
+    "BTC hashprice (self-calculated): 0.0005 BTC/PH/s/day ($21 reference); fee share 1.0% of miner revenue over 144 blocks. Subsidy-dominated revenue; fee demand is not confirming.",
+    "Luxor public snapshot (2026-12-18 00:16 CST (values as of 2026-12-14 18:00 UTC per source), https://hashrateindex.com/blog/hashrate-index-roundup-december-14-2026/): spot hashprice $21.82 /PH/s/day, forward curve noted in snapshot. Luxor data layer; live series above are mempool-derived."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "generated_at_cst": "2026-12-18 16:12 CST",
+  "price_now": 44793.98,
+  "price_24h_change_pct": -0.65,
+  "breakdown": {
+    "detected": false,
+    "prior_low": 43713.48,
+    "prior_low_time": "12-17 04:00",
+    "new_low": 44343.18,
+    "new_low_time": "12-18 10:00",
+    "breach_usd": -630,
+    "breach_pct": -1.44,
+    "confirmed_4h_close_below_prior_low_at": null,
+    "latest_closed_4h_close": 44831.15,
+    "latest_closed_4h_end": "12-18 16:00",
+    "reclaimed_after_confirmation": false,
+    "confirmation_status": "intraday only, 4h confirmation pending"
+  },
+  "rsi_divergence_downside": {
+    "candidate": false,
+    "candidate_close_basis_only": false,
+    "basis": "swing lows; strict = RSI low during the leg, close = RSI at trough hour close",
+    "prior_low": 43713.48,
+    "prior_rsi": 46.0,
+    "trough_low": 44343.18,
+    "trough_rsi": 41.3,
+    "rsi_low_in_leg": 41.3,
+    "rsi_low_time": "12-18 10:00",
+    "trough_time": "12-18 10:00",
+    "note": "candidate only until price reclaims the broken low on a 4h close or RSI reclaims its prior swing; close-basis-only means momentum confirmed the leg on the strict read"
+  },
+  "volume_climax": {
+    "breakdown_hour": "12-18 10:00",
+    "breakdown_hour_vol_btc": 1386,
+    "median_down_hour_vol_72h_btc": 1083,
+    "climax_ratio": 1.28,
+    "climax": false
+  },
+  "oi": {
+    "oi_at_prior_low_btc": 32200,
+    "oi_pre_break_btc": 30905,
+    "oi_at_new_low_btc": 31758,
+    "oi_peak_btc": 31970,
+    "oi_peak_time": "12-18 14:00",
+    "oi_latest_btc": 31945,
+    "change_window_pct": 3.37,
+    "change_peak_to_latest_pct": -0.08,
+    "change_prior_to_latest_pct": -0.79,
+    "flush": false,
+    "flush_from_peak": false,
+    "leverage_adding": true
+  },
+  "long_short": {
+    "ls_at_prior_low": 3.02,
+    "ls_latest": 2.22,
+    "reset": true,
+    "crowding_up": false
+  },
+  "funding": {
+    "funding_pct_per_8h": -0.0013,
+    "regime": "near-zero",
+    "reset_negative": false
+  },
+  "capitulation_evidences": {
+    "volume_climax": false,
+    "oi_flush": false,
+    "ls_reset": true
+  },
+  "classification": "partial flush",
+  "follow_through": {
+    "hours_observed_after_break": 4,
+    "new_lows_after_break_hour": 0,
+    "follow_avg_vol_btc": 683,
+    "follow_vs_break_vol": 0.49,
+    "stalling": true
+  },
+  "reclaim_ladder": {
+    "negate_break_4h_close_above": 43713.48,
+    "first_repair_4h_close_above": 45130,
+    "framework_repair_4h_close_above": 45649,
+    "deeper_repair": 46693,
+    "historical_supports": [
+      42000,
+      40833
+    ]
+  },
+  "verdict_points": [
+    "No bullish RSI divergence: trough RSI 41.3 vs prior 46.0 - momentum confirmed the new low.",
+    "Volume: breakdown hour 1386 BTC = 1.28x the 72h median down-hour (1083 BTC). Climax: no.",
+    "OI: 31,945 BTC latest, +3.37% over the breakdown window (pre-break 30,905); peak 31,970 (12-18 14:00) to latest -0.08%; -0.79% vs prior low is context only. Leverage adding through the break.",
+    "Long/short (accounts): 2.22 latest vs 3.02 at prior low. Reset. Funding -0.0013%/8h (near-zero).",
+    "Classification: partial flush. Evidences (kept separate): volume climax=False, OI flush=False, L/S-funding reset=True.",
+    "Follow-through (separate from divergence): 0 new lows in 4h after the break hour, follow volume 0.49x break volume. Stalling so far - absorption possible, unconfirmed."
+  ]
+}

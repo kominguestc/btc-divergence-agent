@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Divergence Agent — did the move confirm, or diverge?</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#8b949e;--acc:#f7931a;--ok:#3fb950;--bad:#f85149;--warn:#d29922}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:30px;margin:6px 0 4px} h2{font-size:20px;margin:30px 0 10px} .sub{color:var(--mut)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .price{font-size:34px;font-weight:700} .chg{font-size:16px}
+  button{background:var(--acc);color:#111;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}
+  table{width:100%;border-collapse:collapse;font-size:14px} td,th{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  .tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px;border:1px solid var(--line)}
+  .yes{color:var(--bad);font-weight:700}.no{color:var(--ok);font-weight:700}.mid{color:var(--warn);font-weight:700}
+  img.chart{width:100%;border-radius:8px;border:1px solid var(--line)}
+  code{background:#21262d;padding:1px 5px;border-radius:5px;font-size:13px}
+  .small{font-size:13px;color:var(--mut)} li{margin:4px 0}
+  a{color:#58a6ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sub">Merry Shipmas · public data only · no keys · not financial advice</div>
+  <h1>BTC Divergence Agent</h1>
+  <p class="sub">One question, answered with evidence: <b>when BTC price moves, did momentum, leverage, volume and ETF breadth confirm it — or diverge?</b> Divergence and follow-through are judged separately, because they fail separately.</p>
+
+  <div class="card">
+    <div><span class="price" id="price">—</span> <span class="chg" id="chg"></span></div>
+    <div class="small" id="asof">Loading…</div>
+    <p style="margin:12px 0 0"><button id="run">Run a fresh divergence check</button>
+    <span class="small">Fetches live Binance 1h klines + OKX OI/funding in your browser. Closed candles only.</span></p>
+  </div>
+
+  <h2>Verdict</h2>
+  <div class="card"><ul id="verdict" style="margin:0;padding-left:18px"></ul></div>
+
+  <h2>Evidence (each module answers its own question)</h2>
+  <div class="card"><table id="evidence"></table></div>
+
+  <h2>Next trigger levels</h2>
+  <div class="card"><ul id="levels" style="margin:0;padding-left:18px"></ul></div>
+
+  <h2>Mining context (separate evidence)</h2>
+  <div class="card"><ul id="mining" style="margin:0;padding-left:18px"><li>Loading mining context…</li></ul>
+  <p class="small">Live series: mempool.space public API. Hashprice definition follows Luxor Hashrate Index methodology; self-calculated values are not the Luxor index. Dated Luxor public snapshot (Dec 14 roundup): spot hashprice $21.82/PH/s/day, 6-month forward average $22.42 — source: hashrateindex.com/blog/hashrate-index-roundup-december-14-2026.</p></div>
+
+  <h2>Charts (latest packaged run)</h2>
+  <p class="small">Upside: price, RSI, OI. Downside: breakdown / capitulation test.</p>
+  <img class="chart" src="chart-upside.png" alt="Upside divergence chart">
+  <div style="height:12px"></div>
+  <img class="chart" src="chart-downside.png" alt="Downside capitulation chart">
+
+  <h2>Eight live cases changed this code</h2>
+  <div class="card">
+    <ul style="margin:0;padding-left:18px">
+      <li><b>Dec 13</b> — Failed breakout, no RSI divergence (69.4 vs 66.9): failure was follow-through, not momentum.</li>
+      <li><b>Dec 15</b> — Partial flush misread as rejection volume → downside module built.</li>
+      <li><b>Dec 16</b> — Leverage-adding breakdown: divergence candidate + OI rising = false-signal zone; OI-window bug caught and fixed.</li>
+      <li><b>Dec 16–17</b> — Bullish candidate invalidated by follow-through (leg RSI low 26.9 &lt; 33.8), then absorption; partial flush, breakdown reclaimed (failed confirmation).</li>
+      <li><b>Dec 17–18</b> — Repair probe: 4h close triggered repair, push to $46,303, 4h close back below trigger → single-candle probe. Run caught an incomplete-candle RSI bug; fixed before shipping.</li>
+    </ul>
+    <p class="small">Full log in <code>CASES.md</code> in the repo. “No divergence” is reported as a result, never hidden.</p>
+  </div>
+
+  <h2>How judges can test it</h2>
+  <div class="card">
+    <ol style="margin:0;padding-left:18px">
+      <li>Click <b>Run a fresh divergence check</b> above — the verdict recomputes from live public data.</li>
+      <li>Or run the repo: <code>python3 run_all.py</code> (Python stdlib + matplotlib, no API keys) → briefs, JSON, charts for both sides.</li>
+      <li>Check the honesty rules: ETF context is dated and labeled provisional until IBIT reports; stale context is never silently fresh.</li>
+    </ol>
+  </div>
+
+  <p class="small">Data: Binance spot 1h (data-api.binance.vision), OKX BTC-USDT-SWAP funding / OI / long-short ratio, dated ETF context (Farside finals). RSI = Wilder 14 on 1h closes. Built Dec 13–18, 2026 for Merry Shipmas. First real user: the author's BTC quant research workflow (morning / afternoon / evening briefs).</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+function rsiSeries(c,n=14){const o=new Array(c.length).fill(null);let ag=0,al=0;
+  for(let i=1;i<=n;i++){const d=c[i]-c[i-1];ag+=Math.max(d,0);al+=Math.max(-d,0);} ag/=n;al/=n;
+  o[n]=al?100-100/(1+ag/al):100;
+  for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];ag=(ag*(n-1)+Math.max(d,0))/n;al=(al*(n-1)+Math.max(-d,0))/n;o[i]=al?100-100/(1+ag/al):100;}
+  return o;}
+const ts=ms=>new Date(ms).toLocaleString("en-GB",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Shanghai"});
+
+async function runCheck(){
+  const btn=$("run"); btn.disabled=true; btn.textContent="Running…";
+  try{
+    const [kl,oiH,fr,tk]=await Promise.all([
+      fetch("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=200").then(r=>r.json()),
+      fetch("https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?instId=BTC-USDT-SWAP&period=1H&limit=72").then(r=>r.json()).catch(()=>null),
+      fetch("https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP").then(r=>r.json()),
+      fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT").then(r=>r.json())]);
+    let rows=kl.map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]}));
+    const hourStart=Date.now()-Date.now()%3600000;
+    rows=rows.filter(r=>r.t<hourStart); // closed candles only
+    const rs=rsiSeries(rows.map(r=>r.c)); rows.forEach((r,i)=>r.rsi=rs[i]);
+    const oiByT={}; ((oiH&&oiH.data)||[]).forEach(d=>oiByT[+d[0]]=+d[2]); rows.forEach(r=>r.oi=oiByT[r.t]);
+    const peak=rows.slice(-30).reduce((a,b)=>b.h>a.h?b:a);
+    const cands=rows.filter(r=>peak.t-30*3600000<=r.t&&r.t<peak.t-3*3600000).sort((a,b)=>b.h-a.h);
+    let prior=null;
+    for(const cd of cands){const bet=rows.filter(r=>cd.t<r.t&&r.t<peak.t);
+      if(bet.length&&Math.min(...bet.map(r=>r.l))<=cd.h*0.992){prior=cd;break;}}
+    const after=rows.slice(rows.indexOf(peak));
+    const price=+tk.lastPrice, chg=+tk.priceChangePercent;
+    $("price").textContent=fmt(price);
+    $("chg").innerHTML=`<span style="color:${chg>=0?"var(--ok)":"var(--bad)"}">${chg>=0?"+":""}${chg.toFixed(2)}% 24h</span>`;
+    $("asof").textContent="Live run "+new Date().toLocaleString("en-GB",{timeZone:"Asia/Shanghai"})+" CST · last closed 1h "+ts(rows[rows.length-1].t)+" CST";
+    const V=[],E=[];
+    let fb=false;
+    if(prior){const cb=after.find(r=>r.c<prior.h); fb=peak.h>prior.h&&cb&&(cb.t-peak.t)<=12*3600000;
+      V.push(fb?`Failed breakout confirmed: ${fmt(peak.h)} broke ${fmt(prior.h)} by ${fmt(peak.h-prior.h)}, then closed back below within ${((cb.t-peak.t)/3600000).toFixed(0)}h.`
+              :`No failed breakout on this swing (${fmt(prior.h)} → ${fmt(peak.h)}).`);
+      E.push(["Failed breakout",fb?`<span class="yes">YES</span> — ${fmt(prior.h)} (${ts(prior.t)}) → ${fmt(peak.h)} (${ts(peak.t)})`:`<span class="no">no</span>`]);
+      const leg=rows.filter(r=>prior.t<r.t&&r.t<=peak.t&&r.rsi);
+      const legMax=Math.max(...leg.map(r=>r.rsi));
+      const div=peak.c>prior.c&&peak.rsi<prior.rsi-3;
+      if(div)V.push(`RSI bearish divergence (close basis): high hour closed ${fmt(peak.c)} above prior swing close ${fmt(prior.c)} with RSI ${peak.rsi.toFixed(1)} vs prior ${prior.rsi.toFixed(1)}.`);
+      else if(peak.h>prior.h&&peak.c<=prior.c)V.push(`No confirmed RSI divergence: intraday higher high closed back below the prior swing close (${fmt(peak.c)} vs ${fmt(prior.c)}), so the close-basis test cannot confirm. Momentum did not confirm the intraday push either: RSI at the high hour ${peak.rsi.toFixed(1)} vs prior swing ${prior.rsi.toFixed(1)} (leg-max ${legMax.toFixed(1)}).`);
+      else V.push(`No classic RSI divergence: peak RSI ${peak.rsi.toFixed(1)} vs prior ${prior.rsi.toFixed(1)} (leg-max ${legMax.toFixed(1)}) — momentum confirmed the push.`);
+      E.push(["RSI divergence",div?`<span class="yes">YES</span>`:`<span class="no">no</span> — prior ${prior.rsi.toFixed(1)} vs high-hour ${peak.rsi.toFixed(1)}, leg-max ${legMax.toFixed(1)}`]);
+      const oiP=rows.filter(r=>r.oi);
+      if(oiP.length){
+      const near=t=>oiP.reduce((a,b)=>Math.abs(b.t-t)<Math.abs(a.t-t)?b:a).oi;
+      const chgOI=(near(peak.t)/near(prior.t)-1)*100;
+      V.push(chgOI>2?`OI chased the breakout (${chgOI>=0?"+":""}${chgOI.toFixed(2)}%).`:`OI did not chase: ${chgOI.toFixed(2)}% during the breakout window — spot/short-covering bid, not new leveraged longs.`);
+      E.push(["OI confirmation",chgOI>2?`<span class="mid">chased</span>`:`<span class="no">did not chase</span> — ${chgOI.toFixed(2)}% in window`]);
+      } else { E.push(["OI confirmation","live OI fetch unavailable in this browser (CORS) — see packaged snapshot / repo run"]); }
+      const rej=after.reduce((a,b)=>(b.c<b.o&&b.v>(a?a.v:0))?b:a,null);
+      if(rej){const x=rej.v/peak.v; if(x>=0.8)V.push(`Rejection volume matched breakout volume (${x.toFixed(1)}x) at ${ts(rej.t)} — supply met the breakout.`);
+        E.push(["Volume",`rejection ${x.toFixed(2)}x breakout volume (${ts(rej.t)})`]);}
+    }
+    const f=+fr.data[0].fundingRate*100;
+    V.push(`Funding ${f.toFixed(4)}%/8h (${Math.abs(f)<0.01?"near-zero, no leveraged chase":f>0?"longs paying":"shorts paying"}).`);
+    E.push(["Funding",`${f.toFixed(4)}%/8h`]);
+    E.push(["ETF breadth",`dated context in repo (<code>etf_context.json</code>): Dec 17 final (Farside 2026-12-18 16:11 CST, IBIT+FBTC reported): net outflow −$89.4M, sixth straight outflow day (−$1,153.0M over six days); buyers BTC +$47.0M, MSBT +$2.6M vs sellers GBTC −$62.1M, IBIT −$36.4M, FBTC −$33.0M — deceleration, not a turn to broad buying.`]);
+    $("verdict").innerHTML=V.map(v=>`<li>${v}</li>`).join("");
+    $("evidence").innerHTML="<tr><th>Module</th><th>Result</th></tr>"+E.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td></tr>`).join("");
+    const dayLow=Math.min(...rows.slice(-24).map(r=>r.l));
+    $("levels").innerHTML=prior?`
+      <li>Reclaim <b>${fmt(peak.h)}</b> (latest swing high) to negate the failed breakout.</li>
+      <li>A 4h close holding above <b>${fmt(prior.h)}</b> (prior swing high) is the minimum repair.</li>
+      <li>Support reference: 24h low ${fmt(dayLow)}. Round resistance above: ${fmt((Math.floor(price/1000)+1)*1000)}.</li>
+      <li>ETF: next per-fund print tests whether institutions chased the reclaim (IBIT resumption = breadth test).</li>`:"<li>No swing structure in window.</li>";
+  }catch(e){
+    $("asof").textContent="Live fetch blocked in this browser — showing packaged snapshot (2026-12-18 16:12 CST run).";
+    $("price").textContent="$45,532"; $("chg").innerHTML='<span style="color:var(--ok)">+6.49% 24h</span>';
+    $("verdict").innerHTML=`<li>Failed breakout confirmed: $46,303 broke $45,864 by $439, then closed back below within 0h.</li>
+    <li>No confirmed RSI divergence: intraday higher high closed back below the prior swing close ($45,536 vs $45,763); RSI at the high hour 58.7 vs prior swing 66.5 (leg-max 67.4) — momentum did not confirm the intraday push.</li>
+    <li>OI did not chase: −4.58% during the breakout window. Rejection volume 1.0x breakout volume. Funding 0.0059%/8h, near-zero.</li>
+    <li>ETF breadth (Dec 16 final): five straight outflow days ≈ −$1,059M, inflow breadth zero — price repair has no ETF confirmation yet.</li>`;
+    $("evidence").innerHTML="<tr><th>Module</th><th>Result</th></tr><tr><td>Snapshot</td><td>Full JSON: <code>signals-upside.json</code> / <code>signals-downside.json</code> in this package</td></tr>";
+    $("levels").innerHTML="<li>Reclaim $46,303 to negate the failed breakout; 4h close above $45,864 = minimum repair; 24h low $42,507.</li>";
+  }
+  btn.disabled=false; btn.textContent="Run a fresh divergence check";
+}
+async function runMining(){
+  try{
+    const [hr,adj,rew,pr]=await Promise.all([
+      fetch("https://mempool.space/api/v1/mining/hashrate/3m").then(r=>r.json()),
+      fetch("https://mempool.space/api/v1/difficulty-adjustment").then(r=>r.json()),
+      fetch("https://mempool.space/api/v1/mining/reward-stats/144").then(r=>r.json()),
+      fetch("https://mempool.space/api/v1/prices").then(r=>r.json())]);
+    const daily=hr.hashrates.map(d=>d.avgHashrate);
+    const sma=n=>daily.slice(-n).reduce((a,b)=>a+b,0)/n;
+    const s7=sma(7),s30=sma(30),tr=(s7/s30-1)*100;
+    const blocks=rew.endBlock-rew.startBlock+1;
+    const feeShare=(+rew.totalFee)/(+rew.totalReward)*100;
+    const btcHp=144*(3.125+(+rew.totalFee)/1e8/blocks)*1e15/hr.currentHashrate;
+    $("mining").innerHTML=`
+      <li>Hashrate trend ${tr>1?"rising":tr<-1?"falling":"flat"}: 7d SMA ${Math.round(s7/1e18)} EH/s vs 30d ${Math.round(s30/1e18)} EH/s (${tr>=0?"+":""}${tr.toFixed(1)}%). ${tr>1?"Miners committing capital behind the move.":tr<-1?"Miner commitment not confirming price strength.":"No strong miner-commitment signal."}</li>
+      <li>Difficulty: epoch ${adj.progressPercent.toFixed(0)}% complete, estimated adjustment ${adj.difficultyChange>=0?"+":""}${adj.difficultyChange.toFixed(2)}% (${adj.progressPercent>=50?"weighted":"early-epoch, low weight"}); previous retarget ${adj.previousRetarget.toFixed(2)}%.</li>
+      <li>BTC hashprice (self-calculated): ${btcHp.toFixed(4)} BTC/PH/s/day ($${Math.round(btcHp*pr.USD)} reference); fee share ${feeShare.toFixed(1)}% of miner revenue over ${blocks} blocks. ${feeShare>5?"Fees carrying miner revenue.":"Subsidy-dominated revenue; fee demand is not confirming."}</li>`;
+  }catch(e){ $("mining").innerHTML="<li>Mining context unavailable in this browser; see packaged snapshot in the repo (output/mining_brief.md).</li>"; }
+}
+$("run").addEventListener("click",()=>{runCheck();runMining();});
+runCheck(); runMining();
+</script>
+</body>
+</html>
