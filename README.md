@@ -1,41 +1,46 @@
 # BTC Divergence Agent
 
-**Live demo:** `index.html` in this repo (GitHub Pages) — recomputes
-the divergence check in your browser from Binance + OKX public APIs
-(closed candles only), with the packaged snapshot as fallback.
-**Run locally:** `python3 btc-divergence-agent/run_all.py` (no keys).
-**Chat agent:** `agentverse/` (Agentverse mailbox + hosted variants).
+A public-data divergence sentinel for BTC quant research. When price moves,
+it checks with evidence whether momentum, leverage, volume and ETF breadth
+confirmed the move — or diverged from it.
 
----
+**Live demo:** https://kominguestc.github.io/btc-divergence-agent/
+(recomputes the check in your browser from Binance + OKX public APIs,
+closed candles only, packaged snapshot as fallback — no login, no keys)
 
-# BTC Divergence Agent (v2 candidate)
-
-A public-data "divergence sentinel" for BTC quant research. It answers
-one question with evidence instead of vibes: **when price moves, did
-momentum, leverage, volume and ETF breadth confirm it — or diverge?**
-
-v2 adds the downside mirror of the original upside modules. Eight live
-cases (2026-12-13 to 2026-12-18) are logged in `CASES.md`; four of
-them changed the code.
-
-Built for Merry Shipmas (Fetch.ai challenge: build an AI agent and
-put it in front of users). First real user: the author's own BTC
-research workflow.
-
-## Run
+**Run locally:**
 
 ```bash
-python3 run_all.py
+python3 btc-divergence-agent/run_all.py
 ```
 
-No API keys. Dependencies: Python 3 stdlib + matplotlib (charts only).
+No API keys required. Dependencies: Python 3 standard library +
+matplotlib (charts only).
 
-Outputs:
-- `output/combined.md` — both sides + mining context in one page
-- `output/brief.md`, `output/signals.json`, `output/chart.png` (upside)
-- `downside/output/brief.md`, `downside/output/signals.json`,
+**Chat agent:** `agentverse/` — Fetch.ai Agentverse variants
+(mailbox + hosted), answering upside / downside / mining queries.
+
+## Why this exists
+
+Most divergence calls are vibes. This agent separates the signals that are
+usually merged into one score — RSI divergence, follow-through failure,
+OI flush, volume climax, funding reset, ETF breadth — and reports each on
+its own evidence. "No divergence" is reported as a result, and a
+divergence candidate with leverage still adding is flagged as a
+false-signal zone, not a bottom.
+
+Eight live cases (2026-12-13 to 2026-12-18) are logged in
+`btc-divergence-agent/CASES.md`; four of them changed the code. Built for
+Merry Shipmas (Fetch.ai challenge). First real user: the maintainer's own
+BTC research workflow.
+
+## Outputs
+
+- `btc-divergence-agent/output/combined.md` — both sides + mining context in one page
+- `btc-divergence-agent/output/brief.md`, `output/signals.json`, `output/chart.png` (upside)
+- `btc-divergence-agent/downside/output/brief.md`, `downside/output/signals.json`,
   `downside/output/chart.png` (downside)
-- `output/mining_brief.md`, `output/mining_signals.json` (mining context)
+- `btc-divergence-agent/output/mining_brief.md`, `output/mining_signals.json` (mining context)
 
 ## Modules
 
@@ -92,3 +97,13 @@ values live in `luxor_snapshot.json` with source URL and timestamp
   largest fund (IBIT) reports.
 - No trading, no strategy parameters, no keys, no personal data.
 - Not financial advice. Levels are research triggers, not orders.
+
+## License
+
+MIT — see `LICENSE`.
+
+## Maintainer
+
+Maintained by [@kominguestc](https://github.com/kominguestc).
+Issues and questions welcome — please include the case timestamp and
+the output you got.
