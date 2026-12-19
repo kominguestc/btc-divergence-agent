@@ -54,7 +54,7 @@
   <div style="height:12px"></div>
   <img class="chart" src="chart-downside.png" alt="Downside capitulation chart">
 
-  <h2>Eight live cases changed this code</h2>
+  <h2>Nine live cases changed this code</h2>
   <div class="card">
     <ul style="margin:0;padding-left:18px">
       <li><b>Dec 13</b> — Failed breakout, no RSI divergence (69.4 vs 66.9): failure was follow-through, not momentum.</li>
@@ -62,6 +62,7 @@
       <li><b>Dec 16</b> — Leverage-adding breakdown: divergence candidate + OI rising = false-signal zone; OI-window bug caught and fixed.</li>
       <li><b>Dec 16–17</b> — Bullish candidate invalidated by follow-through (leg RSI low 26.9 &lt; 33.8), then absorption; partial flush, breakdown reclaimed (failed confirmation).</li>
       <li><b>Dec 17–18</b> — Repair probe: 4h close triggered repair, push to $46,303, 4h close back below trigger → single-candle probe. Run caught an incomplete-candle RSI bug; fixed before shipping.</li>
+      <li><b>Dec 18–19</b> — Absorption, then repair restart: the intraday break to $43,826 was rejected with no capitulation evidence (OI at peak, long/short rising); two 4h closes above the $45,649 repair trigger ($45,787 / $45,741) confirmed the restart, and the Dec 19 12:00 4h close at $46,934 cleared the $46,493–$46,693 band. RSI 71.0 vs 59.5 — no divergence; OI −1.88% from peak (covering, not chasing); rejection volume improved to 0.42×. Next test: $47,405. ETF breadth not yet confirming: Dec 17 final net outflow −$89.4M (sixth straight day); Dec 18 still provisional (IBIT unreported).</li>
     </ul>
     <p class="small">Full log in <code>CASES.md</code> in the repo. “No divergence” is reported as a result, never hidden.</p>
   </div>
@@ -75,7 +76,7 @@
     </ol>
   </div>
 
-  <p class="small">Data: Binance spot 1h (data-api.binance.vision), OKX BTC-USDT-SWAP funding / OI / long-short ratio, dated ETF context (Farside finals). RSI = Wilder 14 on 1h closes. Built Dec 13–18, 2026 for Merry Shipmas. First real user: the author's BTC quant research workflow (morning / afternoon / evening briefs).</p>
+  <p class="small">Data: Binance spot 1h (data-api.binance.vision), OKX BTC-USDT-SWAP funding / OI / long-short ratio, dated ETF context (Farside finals). RSI = Wilder 14 on 1h closes. Built Dec 13–19, 2026 for Merry Shipmas. First real user: the author's BTC quant research workflow (morning / afternoon / evening briefs).</p>
 </div>
 
 <script>

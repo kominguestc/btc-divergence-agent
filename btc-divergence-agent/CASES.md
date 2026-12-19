@@ -1,4 +1,4 @@
-# Live case log (8 cases, 2026-12-13 to 2026-12-18)
+# Live case log (9 cases, 2026-12-13 to 2026-12-19)
 
 Each case was run live on public data during the move, not backfilled.
 The recurring lesson: **divergence and follow-through are separate
@@ -129,3 +129,28 @@ into one "capitulation score".
    presser). Lesson reinforced: divergence, follow-through and
    leverage state fail separately - case 8 fails on follow-through
    and leverage while momentum is caliber-dependent.
+
+## Case 9 (2026-12-18-19 - absorption, then repair restart)
+
+9. **Absorption first, confirmation later.** The Dec 18 intraday
+   break to $43,826 (OKX) stopped $148 above the $43,678 failure
+   line and was rejected with no capitulation evidence: OI sat at
+   its peak, long/short rose to 2.54, no sell-climax volume - the
+   agent read absorption, not capitulation, and the 20:00-24:00 4h
+   closed $45,373.2, negating the break. Two later 4h closes above
+   the $45,649 repair trigger ($45,786.5 / $45,740.8) confirmed the
+   repair restart and voided the $43,678-$45,649 repair-attempt
+   framework; the Dec 19 12:00 4h close at $46,933.9 cleared the
+   $46,493-$46,693 band. Momentum confirmed the reclaim: RSI 71.0
+   vs prior swing 59.5, no divergence on either caliber. Leverage
+   did not chase: OI -1.88% from the 32,066 BTC peak (covering,
+   not new longs), funding near zero. Follow-through volume
+   improved - rejection volume fell from 1.0x to 0.42x of breakout
+   volume - but stayed thin, so the next test is $47,405. ETF
+   breadth has not confirmed: Dec 17 finalized at -$89.4M net
+   outflow (sixth straight day); Dec 18 still provisional (IBIT
+   unreported). Lesson: the verdict was logged before the market
+   confirmed it - absorption without capitulation evidence, then
+   price confirmation in two separate closes, while ETF breadth
+   lagged. Price repair confirmed is not the same claim as ETF
+   breadth confirmed.
