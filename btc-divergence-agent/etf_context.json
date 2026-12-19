@@ -1,1 +1,74 @@
-{"as_of":"2026-12-17 final (Farside snapshot 2026-12-18 16:11 CST; IBIT and FBTC both reported, all 12 funds reported)","breadth_note":"Dec 17 final: net outflow -$89.4M, the sixth straight finalized outflow day (six-day total -$1,153.0M). Breadth is no longer zero on the buy side: BTC +$47.0M and MSBT +$2.6M bought, while GBTC -$62.1M led selling, with IBIT -$36.4M, FBTC -$33.0M and BITB -$7.5M also out; TBIT, BTCO, EZBC, BRRR, HODL and BTCW all reported 0.0. The outflow narrowed sharply versus Dec 16 (-$281.6M) because IBIT and FBTC redemptions shrank (IBIT -$120.8M to -$36.4M, FBTC -$137.9M to -$33.0M), but the group is still net selling and the streak extends. Price repair has no net ETF inflow confirmation yet; Dec 17 is a deceleration, not a turn to broad buying.","consecutive_outflow_days_finalized":6,"dec16_net_usd_m":-281.6,"dec17_final":{"BITB":-7.5,"BRRR":0.0,"BTC":47.0,"BTCO":0.0,"BTCW":0.0,"EZBC":0.0,"FBTC":-33.0,"GBTC":-62.1,"HODL":0.0,"IBIT":-36.4,"MSBT":2.6,"TBIT":0.0,"buyers":["BTC","MSBT"],"net_usd_m":-89.4,"sellers":["GBTC","IBIT","FBTC","BITB"],"snapshot_cst":"2026-12-18 16:11","status":"FINAL by the IBIT+FBTC double-report gate: IBIT -$36.4M reported between the 12:11 and 16:11 CST snapshots, BRRR reported 0.0, no fund left unreported. Late cell revisions remain possible (Dec 14 TBIT revised -$4.2M late), so re-read the row in the next summary; no unreported fund can move this total now.","unreported":[]},"fbtc_dec16_usd_m":-137.9,"fbtc_dec17_usd_m":-33.0,"five_day_net_usd_m":-1063.6,"five_day_revision":"Revised 2026-12-18: Dec 14 row now -293.2 (TBIT late-reported -4.2 after the earlier -289.0 read), so the finalized five-day total (Dec 10, 11, 14, 15, 16) is -1,063.6, not -1,059.4. Direction unchanged.","gbtc_dec16_usd_m":-22.9,"gbtc_dec17_usd_m":-62.1,"ibit_dec16_usd_m":-120.8,"ibit_dec17_usd_m":-36.4,"next_check":"Re-read the Dec 17 row in the next scheduled summary for late cell revisions, then read the Dec 18 row once IBIT and FBTC report (US morning Dec 21 ET after the weekend). Judge any breadth turn only from finalized rows.","six_day_net_usd_m":-1153.0}
+{
+ "as_of": "2026-12-18 final (Farside snapshot 2026-12-19 16:10 CST; IBIT and FBTC both reported, all 12 funds reported)",
+ "breadth_note": "Dec 18 final: net inflow +$12.6M, ending the six-day finalized outflow streak (six-day total -$1,153.0M; seven-day -$1,140.4M). Breadth turned positive but narrow: IBIT +$18.6M led buying with FBTC +$3.0M, BRRR +$2.3M and HODL +$1.9M; the only seller was BTCW -$13.2M, and seven funds reported 0.0. Read: redemptions stopped and small buying resumed - direction confirmed, magnitude weak; not institutional chasing. Dec 17 final stands at -$89.4M net outflow. Price held the repair segment ($47,248.9 4h close) the same day, so price repair now has directional ETF confirmation, still pending the $47,405 test.",
+ "consecutive_outflow_days_finalized": 0,
+ "dec16_net_usd_m": -281.6,
+ "dec17_final": {
+  "BITB": -7.5,
+  "BRRR": 0.0,
+  "BTC": 47.0,
+  "BTCO": 0.0,
+  "BTCW": 0.0,
+  "EZBC": 0.0,
+  "FBTC": -33.0,
+  "GBTC": -62.1,
+  "HODL": 0.0,
+  "IBIT": -36.4,
+  "MSBT": 2.6,
+  "TBIT": 0.0,
+  "buyers": [
+   "BTC",
+   "MSBT"
+  ],
+  "net_usd_m": -89.4,
+  "sellers": [
+   "GBTC",
+   "IBIT",
+   "FBTC",
+   "BITB"
+  ],
+  "snapshot_cst": "2026-12-18 16:11",
+  "status": "FINAL by the IBIT+FBTC double-report gate: IBIT -$36.4M reported between the 12:11 and 16:11 CST snapshots, BRRR reported 0.0, no fund left unreported. Late cell revisions remain possible (Dec 14 TBIT revised -$4.2M late), so re-read the row in the next summary; no unreported fund can move this total now.",
+  "unreported": []
+ },
+ "fbtc_dec16_usd_m": -137.9,
+ "fbtc_dec17_usd_m": -33.0,
+ "five_day_net_usd_m": -1063.6,
+ "five_day_revision": "Revised 2026-12-18: Dec 14 row now -293.2 (TBIT late-reported -4.2 after the earlier -289.0 read), so the finalized five-day total (Dec 10, 11, 14, 15, 16) is -1,063.6, not -1,059.4. Direction unchanged.",
+ "gbtc_dec16_usd_m": -22.9,
+ "gbtc_dec17_usd_m": -62.1,
+ "ibit_dec16_usd_m": -120.8,
+ "ibit_dec17_usd_m": -36.4,
+ "next_check": "Re-read the Dec 18 row for late cell revisions; Dec 19 row finalizes after the US session (Dec 22 ET after the weekend). Judge breadth only from finalized rows.",
+ "six_day_net_usd_m": -1153.0,
+ "dec18_final": {
+  "BITB": 0.0,
+  "BRRR": 2.3,
+  "BTC": 0.0,
+  "BTCO": 0.0,
+  "BTCW": -13.2,
+  "EZBC": 0.0,
+  "FBTC": 3.0,
+  "GBTC": 0.0,
+  "HODL": 1.9,
+  "IBIT": 18.6,
+  "MSBT": 0.0,
+  "TBIT": 0.0,
+  "buyers": [
+   "IBIT",
+   "FBTC",
+   "BRRR",
+   "HODL"
+  ],
+  "net_usd_m": 12.6,
+  "sellers": [
+   "BTCW"
+  ],
+  "snapshot_cst": "2026-12-19 16:10",
+  "status": "FINAL by the IBIT+FBTC double-report gate: all 12 funds reported (0.0 = reported zero), no fund unreported. Late cell revisions remain possible; re-read the row in the next summary.",
+  "unreported": []
+ },
+ "ibit_dec18_usd_m": 18.6,
+ "fbtc_dec18_usd_m": 3.0,
+ "seven_day_net_usd_m": -1140.4
+}
