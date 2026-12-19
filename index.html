@@ -62,7 +62,7 @@
       <li><b>Dec 16</b> — Leverage-adding breakdown: divergence candidate + OI rising = false-signal zone; OI-window bug caught and fixed.</li>
       <li><b>Dec 16–17</b> — Bullish candidate invalidated by follow-through (leg RSI low 26.9 &lt; 33.8), then absorption; partial flush, breakdown reclaimed (failed confirmation).</li>
       <li><b>Dec 17–18</b> — Repair probe: 4h close triggered repair, push to $46,303, 4h close back below trigger → single-candle probe. Run caught an incomplete-candle RSI bug; fixed before shipping.</li>
-      <li><b>Dec 18–19</b> — Absorption, then repair restart: the intraday break to $43,826 was rejected with no capitulation evidence (OI at peak, long/short rising); two 4h closes above the $45,649 repair trigger ($45,787 / $45,741) confirmed the restart, and the Dec 19 12:00 4h close at $46,934 cleared the $46,493–$46,693 band. RSI 71.0 vs 59.5 — no divergence; OI −1.88% from peak (covering, not chasing); rejection volume improved to 0.42×. Next test: $47,405. ETF breadth not yet confirming: Dec 17 final net outflow −$89.4M (sixth straight day); Dec 18 still provisional (IBIT unreported).</li>
+      <li><b>Dec 18–19</b> — Absorption, then repair restart: the intraday break to $43,826 was rejected with no capitulation evidence (OI at peak, long/short rising); two 4h closes above the $45,649 repair trigger ($45,787 / $45,741) confirmed the restart, and the Dec 19 12:00 4h close at $46,934 cleared the $46,493–$46,693 band. RSI 71.0 vs 59.5 — no divergence; OI −1.88% from peak (covering, not chasing); rejection volume improved to 0.42×. The $47,405 test was rejected intraday (high $47,380; 16:00 4h close $47,249 held the segment, OI +4.59% chasing into the test). ETF breadth turned: Dec 18 final net inflow +$12.6M (IBIT +$18.6M, FBTC +$3.0M) ended the six-day outflow streak — direction confirmed, magnitude weak.</li>
     </ul>
     <p class="small">Full log in <code>CASES.md</code> in the repo. “No divergence” is reported as a result, never hidden.</p>
   </div>
@@ -139,7 +139,7 @@ async function runCheck(){
     const f=+fr.data[0].fundingRate*100;
     V.push(`Funding ${f.toFixed(4)}%/8h (${Math.abs(f)<0.01?"near-zero, no leveraged chase":f>0?"longs paying":"shorts paying"}).`);
     E.push(["Funding",`${f.toFixed(4)}%/8h`]);
-    E.push(["ETF breadth",`dated context in repo (<code>etf_context.json</code>): Dec 17 final (Farside 2026-12-18 16:11 CST, IBIT+FBTC reported): net outflow −$89.4M, sixth straight outflow day (−$1,153.0M over six days); buyers BTC +$47.0M, MSBT +$2.6M vs sellers GBTC −$62.1M, IBIT −$36.4M, FBTC −$33.0M — deceleration, not a turn to broad buying.`]);
+    E.push(["ETF breadth",`dated context in repo (<code>etf_context.json</code>): Dec 18 final (Farside, finalized 2026-12-19 16:10 CST, all 12 funds reported): net inflow +$12.6M — IBIT +$18.6M, FBTC +$3.0M, BRRR +$2.3M, HODL +$1.9M, only seller BTCW −$13.2M. The six-day outflow streak (−$1,153.0M) ended; Dec 17 final was −$89.4M. Breadth turned positive but narrow: redemptions stopped, small buying resumed — direction confirmed, magnitude weak.`]);
     $("verdict").innerHTML=V.map(v=>`<li>${v}</li>`).join("");
     $("evidence").innerHTML="<tr><th>Module</th><th>Result</th></tr>"+E.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td></tr>`).join("");
     const dayLow=Math.min(...rows.slice(-24).map(r=>r.l));

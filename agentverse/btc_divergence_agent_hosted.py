@@ -21,13 +21,14 @@ CST = datetime.timezone(datetime.timedelta(hours=8))
 # reply, never silently fresh. Afternoon snapshots stay provisional
 # until IBIT reports.
 ETF_CONTEXT = {
-    "as_of": "2026-12-17 final (Farside, finalized 2026-12-18 16:11 CST)",
-    "note": ("Dec 17 final: net outflow $89.4M (IBIT -$36.4M, FBTC "
-             "-$33.0M, GBTC -$62.1M, BTC Mini +$47.0M) - sixth straight "
-             "outflow day, six-day cumulative -$1,153.0M. Outflow "
-             "decelerated vs Dec 16 (-$281.6M) and IBIT redemptions "
-             "slowed sharply, but the three largest funds still sold: "
-             "deceleration, not a turn to buying."),
+    "as_of": "2026-12-18 final (Farside, finalized 2026-12-19 16:10 CST)",
+    "note": ("Dec 18 final: net inflow +$12.6M (IBIT +$18.6M, FBTC "
+             "+$3.0M, BRRR +$2.3M, HODL +$1.9M; only seller BTCW "
+             "-$13.2M) - the six-day outflow streak ended (six-day "
+             "cumulative -$1,153.0M; Dec 17 final -$89.4M). Breadth "
+             "turned positive but narrow: redemptions stopped and "
+             "small buying resumed - direction confirmed, magnitude "
+             "weak, not institutional chasing."),
 }
 
 
