@@ -36,7 +36,10 @@
   </div>
 
   <h2>Verdict</h2>
-  <div class="card"><ul id="verdict" style="margin:0;padding-left:18px"></ul></div>
+  <div class="card"><div class="small" id="freshness">Checking data freshness…</div><ul id="verdict" style="margin:8px 0 0;padding-left:18px"></ul></div>
+
+  <h2>Recent 4h closes (the path behind the verdict)</h2>
+  <div class="card"><table id="closes"><tr><td>Loading…</td></tr></table></div>
 
   <h2>Evidence (each module answers its own question)</h2>
   <div class="card"><table id="evidence"></table></div>
@@ -142,6 +145,10 @@ async function runCheck(){
     E.push(["Funding",`${f.toFixed(4)}%/8h`]);
     E.push(["ETF breadth",`dated context in repo (<code>etf_context.json</code>): Dec 18 final (Farside, finalized 2026-12-19 16:10 CST, all 12 funds reported): net inflow +$12.6M — IBIT +$18.6M, FBTC +$3.0M, BRRR +$2.3M, HODL +$1.9M, only seller BTCW −$13.2M. The six-day outflow streak (−$1,153.0M) ended; Dec 17 final was −$89.4M. Breadth turned positive but narrow: redemptions stopped, small buying resumed — direction confirmed, magnitude weak.`]);
     $("verdict").innerHTML=V.map(v=>`<li>${v}</li>`).join("");
+    const lastT=rows[rows.length-1].t, next4=new Date(lastT); next4.setHours(next4.getHours()+(4-next4.getHours()%4),0,0,0);
+    $("freshness").innerHTML='<b style="color:var(--ok)">LIVE</b> · last check '+new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Shanghai"})+' CST · last closed 1h '+ts(lastT)+' CST · next 4h close '+ts(next4.getTime())+' CST';
+    const c4=[]; for(let i=rows.length-1;i>=0&&c4.length<8;i--){const d=new Date(rows[i].t); if(d.getHours()%4===3) c4.push(rows[i]);}
+    $("closes").innerHTML="<tr><th>4h close (CST)</th><th>Close</th></tr>"+c4.map(r=>`<tr><td>${ts(r.t)}</td><td>${fmt(r.c)}</td></tr>`).join("");
     $("evidence").innerHTML="<tr><th>Module</th><th>Result</th></tr>"+E.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td></tr>`).join("");
     const dayLow=Math.min(...rows.slice(-24).map(r=>r.l));
     $("levels").innerHTML=prior?`
@@ -151,6 +158,8 @@ async function runCheck(){
       <li>ETF: next per-fund print tests whether institutions chased the reclaim (IBIT resumption = breadth test).</li>`:"<li>No swing structure in window.</li>";
   }catch(e){
     $("asof").textContent="Live fetch blocked in this browser — showing packaged snapshot (2026-12-18 16:12 CST run).";
+    $("freshness").innerHTML='<b style="color:#d97706">SAMPLE</b> · packaged snapshot from 2026-12-18 16:12 CST — not a live reading. Press the button above to retry the live fetch.';
+    $("closes").innerHTML="<tr><td>Live closes unavailable in snapshot mode.</td></tr>";
     $("price").textContent="$45,532"; $("chg").innerHTML='<span style="color:var(--ok)">+6.49% 24h</span>';
     $("verdict").innerHTML=`<li>Failed breakout confirmed: $46,303 broke $45,864 by $439, then closed back below within 0h.</li>
     <li>No confirmed RSI divergence: intraday higher high closed back below the prior swing close ($45,536 vs $45,763); RSI at the high hour 58.7 vs prior swing 66.5 (leg-max 67.4) — momentum did not confirm the intraday push.</li>
